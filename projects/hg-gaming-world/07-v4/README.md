@@ -11,6 +11,8 @@ Order of work: finalise the mark's geometry → choose the typeface → decide h
 | `boards/03-typeface-decision.png` | Why earlier type failed, HGW Display at lower weights, the shortlist, HGW Sans |
 | `boards/04-casing-and-lockups.png` | Title case / caps / lowercase, 1–3 lines, short and vertical lockups |
 | `boards/05-colour-directions.png` | Four palettes from the positioning, with contrast ratios |
+| `boards/06-type-play-concepts.png` | Nine relationships between name and mark (round 1 of the type deep-dive) |
+| `boards/07-type-play-round2.png` | Five directions refined, with one-line lockups at 56 / 32 / 20 px |
 
 ## 1. Mark (status: ready for review)
 
@@ -33,19 +35,27 @@ extruded on its own; faces paint over all depth.
 
 Files: `mark/` (tilted and upright; two-colour black, white, on-dark; true one-colour with the face knocked out).
 
-## 2. Typeface (status: recommended, awaiting sign-off)
+## 2. Typeface (status: reopened, choose a direction)
 
-**HGW Sans** = Hubot Sans (SIL OFL 1.1) at the brand weights, with a plain zero, renamed as the licence
-requires ("Hubot" is a Reserved Font Name). Files in `font/`: Regular 400, Medium 500, **Wordmark 560**,
-SemiBold 600, Bold 700 (TTF + WOFF2) and `OFL.txt`.
+Round 1 (HGW Sans 560 with **grip corners** on H and d) is **withdrawn**: the corners read as an add-on
+hanging off the name, not part of it. HG Block / HGW Display are no longer the base either.
+The `lockups/` files still show that round-1 setting and will be rebuilt once a direction is picked.
 
-- Why it fits: rounded-rectangle bowls with flat sides (the block shape), sharp stem corners, small notches
-  at joins (the slits), a squared y. Precise and engineered: the hardware specialist.
-- Weight 560: stem ≈ 3.5 outline widths at lockup size; matches the mark's face and controls, not its shadow.
-- One custom detail in the logo only, **grip corners**: the first letter's top-left and the last letter's
-  bottom-right are rounded at 0.382 × cap height, the mark's own R/H ratio.
-- HGW Display at lower weights was tried and rejected: its diagonal-rounding rule breaks the letters below ExtraBold.
-- Body and UI: Inter 400/500/600.
+The deep-dive asks *how the name relates to the mark*, not just which font (`src/explore.py`,
+`src/concepts.py`, `src/refine.py`). Directions after round 2:
+
+| | Direction | Faces | Read |
+|---|---|---|---|
+| A | Built to size | Hubot Sans 560 at width 76 (alt. Barlow Semi Condensed, Instrument Sans w80) | Bowls in the block's 0.65 proportion; calm, compact, engineered |
+| **B** | **Two voices** (recommended) | “Happy” Hubot 600 w76 (or Bitter 600) + “GAMING WORLD” Martian Mono 500, scaled to the same width | Advisor + specialist in one lockup; most ownable |
+| C | Sturdy slab | Bitter 560–600 | Built-to-last, warm, unlike any gaming retailer |
+| D | Spec plate | Martian Mono 500, three lines, caps | Signage / badge use; cold on its own |
+| E | Face & depth | Hubot w76, light/heavy pair | The mark's hairline-vs-depth contrast in weight |
+
+Rejected in round 1: tilting the name onto the mark's plane (reads sporty and unstable), extruding the name
+like the mark (illegible below display sizes), wide/extended (fights the compact mark), synthetic tricks on single letters.
+
+All faces are SIL OFL. Body and UI: Inter 400/500/600 (or the chosen grotesk).
 
 ## 3. Casing (status: recommended)
 
