@@ -36,7 +36,7 @@ def block(lines, cap, leading=1.42):
     for i, ln in enumerate(lines):
         text, path, tr = ln[:3]; c = cap * (ln[3] if len(ln) > 3 else 1)
         if i: y += (ln[4] * cap) if len(ln) > 4 else (leading * c if len(ln) > 3 else leading * cap)
-        parts.append(affinity.translate(mixed(text, c) if isinstance(text, list) else tline(path, text, c, tr), 0, y)); caps.append(c)
+        parts.append(affinity.translate(mixed(text, c, tr) if isinstance(text, list) else tline(path, text, c, tr), 0, y)); caps.append(c)
     return unary_union(parts), -caps[0], y
 
 def lock(lines, cap, leading=1.42, mode="level", gap=None, depth_scale=1.0, below=False):

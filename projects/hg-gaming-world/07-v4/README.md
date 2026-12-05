@@ -13,6 +13,7 @@ Order of work: finalise the mark's geometry → choose the typeface → decide h
 | `boards/05-colour-directions.png` | Four palettes from the positioning, with contrast ratios |
 | `boards/06-type-play-concepts.png` | Nine relationships between name and mark (round 1 of the type deep-dive) |
 | `boards/07-type-play-round2.png` | Five directions refined, with one-line lockups at 56 / 32 / 20 px |
+| `boards/08-hg-world-short-name.png` | “HG World” beside the level mark: faces, caps, weight contrast, two voices, stacked, size, small sizes, on dark |
 
 ## 1. Mark (status: ready for review)
 
@@ -54,6 +55,8 @@ The deep-dive asks *how the name relates to the mark*, not just which font (`src
 
 Rejected in round 1: tilting the name onto the mark's plane (reads sporty and unstable), extruding the name
 like the mark (illegible below display sizes), wide/extended (fights the compact mark), synthetic tricks on single letters.
+
+**HG World (short name, `src/hgworld.py`)**: always level, upright, beside the mark. Front-runners: Hubot 600 w76 “HG World”; Hubot w76 **HG** 760 + World 300 closed up (“HGWorld”); Bitter 600 for the slab route. Cap height = H/2.
 
 All faces are SIL OFL. Body and UI: Inter 400/500/600 (or the chosen grotesk).
 

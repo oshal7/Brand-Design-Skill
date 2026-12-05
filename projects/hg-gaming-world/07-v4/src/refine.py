@@ -49,7 +49,7 @@ ROWS = [
    ("Hubot w76: Happy 300 / Gaming World 720", dict(lines=two("Happy", "Gaming World", H(300, 76), H(720, 76)), cap=C2)),
    ("Hubot w76: Happy 720 / Gaming World 300", dict(lines=two("Happy", "Gaming World", H(720, 76), H(300, 76)), cap=C2)),
    ("Bitter: Happy 700 / Gaming World 300", dict(lines=two("Happy", "Gaming World", inst("Bitter", wght=700), inst("Bitter", wght=300)), cap=C2)),
-   ("Short form: HG 760 / World 300", dict(lines=[([("HG", H(760, 76), T, 1), ("World", H(300, 76), T, 1)], None, 0)], cap=C1)) ],
+   ("Short form: HG 760 / World 300", dict(lines=[([("HG", H(760, 76), T, 1), ("World", H(300, 76), T, 1)], None, 0.28)], cap=C1)) ],
    None),
 ]
 
@@ -65,7 +65,7 @@ if __name__ == "__main__":
             b += card(lab, fit(geom_svg(layers(lock(**kw)), pad=0, w=400), 170))
         b += "</div>"
         if one:
-            L = layers(lock(lines=[(one[0], one[1], 0 if isinstance(one[0], list) else (T if one[0][1].islower() else 0.02))], cap=C1))
+            L = layers(lock(lines=[(one[0], one[1], 0.28 if isinstance(one[0], list) else (T if one[0][1].islower() else 0.02))], cap=C1))
             sm = "".join(f"<div style='margin-right:56px'>{geom_svg(L, pad=0, h=h)}</div>" for h in (56, 32, 20))
             b += f"<div class=card style='margin:12px 0 0;padding:18px 20px;display:flex;align-items:center'>{sm}</div>"
     open(sys.argv[1], "w").write(page(b, width=1800))
