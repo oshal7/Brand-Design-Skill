@@ -14,6 +14,7 @@ Order of work: finalise the mark's geometry → choose the typeface → decide h
 | `boards/06-type-play-concepts.png` | Nine relationships between name and mark (round 1 of the type deep-dive) |
 | `boards/07-type-play-round2.png` | Five directions refined, with one-line lockups at 56 / 32 / 20 px |
 | `boards/09-colour-on-chosen-faces.png` | Six palettes on the three chosen faces, with a product card |
+| `boards/10-colour-gaming-centric.png` | Six dark-first gaming palettes with an energy gradient in the mark's depth |
 | `boards/08-hg-world-short-name.png` | “HG World” beside the level mark: faces, caps, weight contrast, two voices, stacked, size, small sizes, on dark |
 
 ## 1. Mark (status: ready for review)
@@ -81,6 +82,10 @@ Files: `lockups/` (outlined, no font needed), black and on-dark.
 `boards/09-colour-on-chosen-faces.png`, data in `src/palettes2.py`: Ember & Ink (recommended) · Petrol & Apricot ·
 Racing Green & Brass · Oxblood & Peach · Plum & Coral · Graphite & Sun. The mark takes its colours by part:
 depth, outline + controls, face. No blue.
+
+Gaming-centric round (`boards/10-colour-gaming-centric.png`, `src/palettes3.py`): Inferno (Ember levelled up, recommended) ·
+Volt & Carbon · Arcade Sunset · Ultraviolet & Acid · Magenta & Amber · Toxic Mint & Aubergine. Dark-first; the energy gradient
+lives only in the mark's depth, buttons and hero moments.
 
 ## Open items
 
