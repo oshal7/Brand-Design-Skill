@@ -13,6 +13,7 @@ Order of work: finalise the mark's geometry → choose the typeface → decide h
 | `boards/05-colour-directions.png` | Four palettes from the positioning, with contrast ratios |
 | `boards/06-type-play-concepts.png` | Nine relationships between name and mark (round 1 of the type deep-dive) |
 | `boards/07-type-play-round2.png` | Five directions refined, with one-line lockups at 56 / 32 / 20 px |
+| `boards/09-colour-on-chosen-faces.png` | Six palettes on the three chosen faces, with a product card |
 | `boards/08-hg-world-short-name.png` | “HG World” beside the level mark: faces, caps, weight contrast, two voices, stacked, size, small sizes, on dark |
 
 ## 1. Mark (status: ready for review)
@@ -36,7 +37,11 @@ extruded on its own; faces paint over all depth.
 
 Files: `mark/` (tilted and upright; two-colour black, white, on-dark; true one-colour with the face knocked out).
 
-## 2. Typeface (status: reopened, choose a direction)
+## 2. Typeface (status: shortlist of three, founder's pick)
+
+Chosen by the founder after rounds 1–3: **Host Grotesk 560**, **Hubot Sans 560 (normal width)**,
+**Familjen Grotesk 600**, all Title case, level beside the mark (“Happy / Gaming World” and “HG World”).
+Dropped: Bitter, Martian Mono caps, grip corners, any tilted or rising type.
 
 Round 1 (HGW Sans 560 with **grip corners** on H and d) is **withdrawn**: the corners read as an add-on
 hanging off the name, not part of it. HG Block / HGW Display are no longer the base either.
@@ -71,10 +76,11 @@ area centroid (the tilt makes the bounding box misleading); tracking −1.2%.
 
 Files: `lockups/` (outlined, no font needed), black and on-dark.
 
-## 4. Colour (status: four directions, choose one)
+## 4. Colour (status: six directions on the chosen faces, choose one)
 
-Ember & Ink (recommended) · Plum & Coral · Graphite & Sun · Petrol & Apricot. Palette data and WCAG contrast in
-`src/palettes.py`. Coloured files are made once a direction is chosen.
+`boards/09-colour-on-chosen-faces.png`, data in `src/palettes2.py`: Ember & Ink (recommended) · Petrol & Apricot ·
+Racing Green & Brass · Oxblood & Peach · Plum & Coral · Graphite & Sun. The mark takes its colours by part:
+depth, outline + controls, face. No blue.
 
 ## Open items
 
