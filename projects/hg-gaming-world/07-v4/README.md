@@ -15,6 +15,7 @@ Order of work: finalise the mark's geometry → choose the typeface → decide h
 | `boards/07-type-play-round2.png` | Five directions refined, with one-line lockups at 56 / 32 / 20 px |
 | `boards/09-colour-on-chosen-faces.png` | Six palettes on the three chosen faces, with a product card |
 | `boards/10-colour-gaming-centric.png` | Six dark-first gaming palettes with an energy gradient in the mark's depth |
+| `boards/11-mark-tuned-to-type.png` | The mark tuned to Host Grotesk / Hubot Sans: 30 single-property iterations, 8 families |
 | `boards/08-hg-world-short-name.png` | “HG World” beside the level mark: faces, caps, weight contrast, two voices, stacked, size, small sizes, on dark |
 
 ## 1. Mark (status: ready for review)
@@ -37,6 +38,14 @@ The slits are real cuts through the 3D block, so the extrusion shows through the
 extruded on its own; faces paint over all depth.
 
 Files: `mark/` (tilted and upright; two-colour black, white, on-dark; true one-colour with the face knocked out).
+
+## 1b. Mark tuned to the type (status: 8 families, choose one)
+
+`src/mark5.py` is the v4 construction with switchable font properties (defaults reproduce v4 exactly):
+square / squircle / diamond buttons, flat horizontal or vertical terminals, superellipse corners and arcs,
+D-pad variants, smile and outline weights tied to the type's stems. Families are in `src/font_mark.py`,
+SVGs in `mark-v5/`. Leading candidates: **1 · Shared core** (works with both faces) and **7 · Hybrid**
+(Host's round blocks, Hubot's square buttons in a rounded-square ring).
 
 ## 2. Typeface (status: shortlist of three, founder's pick)
 
