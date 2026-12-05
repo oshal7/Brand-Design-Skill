@@ -28,35 +28,69 @@ def dot(c, r, shape="round", n=4.0, half=40.0):
     if shape == "square": return box(c[0] - half, c[1] - half, c[0] + half, c[1] + half)
     if shape == "diamond": return affinity.rotate(box(c[0] - 46, c[1] - 46, c[0] + 46, c[1] + 46), 45, origin=c)
     return sdisc(c, half * 1.06, n)
-def cut_end(shape, origin, ang_deg, mode, radial_cut, reach):
-    """End a curved stroke with a font-style cut. The v4 radial cut is kept everywhere except within `reach`
-    of the terminal, where the uncut stroke is ended by a horizontal or vertical line through the stroke's midpoint."""
+def cut_end(shape, origin, ang_deg, mode, radial_cut, reach, k=1.0):
+    """End a curved stroke. `shape` is the uncut stroke, `radial_cut` the v4 result (cut along the radius).
+    Modes: horizontal / vertical (font-style flat cut through the stroke's midpoint), round (round cap),
+    flick (straight tangent tail, square end, like a j or y tail), shear (end sliced from the outer edge back to
+    the inner edge, a calligraphic point), blunt (cut square, then the outer corner rounded), k scales flick/shear."""
     a = math.radians(ang_deg); d = (math.cos(a), math.sin(a))
     ray = LineString([origin, (origin[0] + d[0] * 5e3, origin[1] + d[1] * 5e3)]).intersection(shape)
     if ray.is_empty: return radial_cut
-    m = ray.interpolate(0.5, normalized=True); m = (m.x, m.y)
-    local = Point(m).buffer(reach, quad_segs=RES)
-    ref = radial_cut.difference(local).representative_point() if not radial_cut.difference(local).is_empty else radial_cut.centroid
-    near = radial_cut.intersection(local).centroid       # a point of the stroke just inside the terminal
-    dirv = {"horizontal": (1, 0), "vertical": (0, 1)}[mode]
-    for side in (1, -1):
-        hp = halfplane(m, dirv, side=side)
-        if hp.contains(near): return unary_union([radial_cut.difference(local), shape.intersection(local).intersection(hp)])
+    if ray.geom_type != "LineString": ray = max(ray.geoms, key=lambda g: g.length)
+    (ax, ay), (bx, by) = ray.coords[0], ray.coords[-1]      # a inner (near origin), b outer
+    t = ray.length; m = ((ax + bx) / 2, (ay + by) / 2)
+    tan = None
+    for tv in ((-d[1], d[0]), (d[1], -d[0])):
+        if not radial_cut.buffer(1).contains(Point(m[0] + tv[0] * t * 0.3, m[1] + tv[1] * t * 0.3)): tan = tv
+    if mode in ("horizontal", "vertical"):
+        local = Point(m).buffer(reach, quad_segs=RES)
+        near = radial_cut.intersection(local).centroid
+        dirv = {"horizontal": (1, 0), "vertical": (0, 1)}[mode]
+        for side in (1, -1):
+            hp = halfplane(m, dirv, side=side)
+            if hp.contains(near): return unary_union([radial_cut.difference(local), shape.intersection(local).intersection(hp)])
+        return radial_cut
+    if mode == "round": return unary_union([radial_cut, Point(m).buffer(t / 2, quad_segs=RES)])
+    if mode == "flick":
+        L = t * 1.6 * k
+        return unary_union([radial_cut, Polygon([(ax, ay), (bx, by), (bx + tan[0] * L, by + tan[1] * L), (ax + tan[0] * L, ay + tan[1] * L)])])
+    if mode in ("shear", "shear_in"):
+        # slice from the end point on one edge back along the stroke on the other edge
+        L = t * 1.4 * k
+        p_end = (bx, by) if mode == "shear" else (ax, ay)
+        q_back = ((ax, ay) if mode == "shear" else (bx, by)); q_back = (q_back[0] - tan[0] * L, q_back[1] - tan[1] * L)
+        dv = (p_end[0] - q_back[0], p_end[1] - q_back[1])
+        for side in (1, -1):
+            hp = halfplane(q_back, dv, side=side)
+            if hp.contains(Point(m[0] - tan[0] * t * 2, m[1] - tan[1] * t * 2)):
+                local = Point(m).buffer(L + t, quad_segs=RES)
+                return unary_union([radial_cut.difference(local), radial_cut.intersection(local).intersection(hp)])
+        return radial_cut
+    if mode == "soft":      # square end, both corners rounded (r = 0.3 t)
+        r = t * 0.3 * k; local = Point(m).buffer(t * 0.75, quad_segs=RES)
+        end = radial_cut.intersection(Point(m).buffer(t * 1.6, quad_segs=RES)).buffer(-r, join_style="round", quad_segs=RES).buffer(r, join_style="round", quad_segs=RES)
+        return unary_union([radial_cut.difference(local), end.intersection(local)])
     return radial_cut
 
 D = dict(corner_n=2.0, arc_n=2.0, hook_term="radial", smile_term="radial", dot_shape="round", dot_n=4.0,
-         ring_n=2.0, dpad="x", dpad_arm=None, dpad_r=0.0, smile_t=None, notch=0.0, o=None, ring_w=None, smile_n=None)
+         ring_n=2.0, dpad="x", dpad_arm=None, dpad_r=0.0, smile_t=None, notch=0.0, o=None, ring_w=None, smile_n=None, hook_k=1.0, smile_k=1.0, soft_stroke=0.0, soft_block=0.0, hook_t=None)
+
+def soften(face, o):
+    """soft_stroke rounds the black strokes' corners (concave in the face); soft_block rounds the face's own sharp corners."""
+    if o["soft_stroke"]: face = face.buffer(o["soft_stroke"], join_style="round", quad_segs=RES).buffer(-o["soft_stroke"], join_style="round", quad_segs=RES)
+    if o["soft_block"]: face = face.buffer(-o["soft_block"], join_style="round", quad_segs=RES).buffer(o["soft_block"], join_style="round", quad_segs=RES)
+    return face
 
 def h_parts(p, o):
     H, W, R = p["H"], p["W"], p["R"]
     blk = srrect(0, 0, W, H, tl=R, n=o["corner_n"])
-    rb = p["shoulder"]; cB = (W - rb, p["sh_cy"]); cA = (p["hook_cx"], p["hook_top"] + R)
+    rb = p["shoulder"]; cB = (W - rb, p["sh_cy"]); cA = (p["hook_cx"], (o["hook_t"] or p["hook_top"]) + R)
     th = math.atan(1 / PHI)
     hook = sdisc(cA, R, o["arc_n"]).difference(sdisc(cB, rb, o["arc_n"]))
     hook = hook.intersection(box(-1e4, -1e4, 1e4, cB[1]))
     ref = hook.intersection(halfplane(cB, (-math.cos(th), -math.sin(th)), side=1))
-    hook = cut_end(hook, cB, 180 + math.degrees(th), o["hook_term"], ref, rb * 0.8) if o["hook_term"] != "radial" else ref
-    face = blk.difference(hook)
+    hook = cut_end(hook, cB, 180 + math.degrees(th), o["hook_term"], ref, rb * 0.8, o["hook_k"]) if o["hook_term"] != "radial" else ref
+    face = soften(blk.difference(hook), o)
     cx, cy, s = W / 2, H - W / 2 + p["dpad_drop"], p["dpad_span"] / 2
     a = (o["dpad_arm"] or p["dpad_arm"]) / 2; g = p["dpad_x"]
     plus = unary_union([box(cx - a, cy - s, cx + a, cy + s), box(cx - s, cy - a, cx + s, cy + a)])
@@ -87,9 +121,9 @@ def g_parts(p, o):
     smile = smile.intersection(box(-1e4, cU[1], 1e4, 1e4))
     ang = p["smile_end"]
     rad = smile.intersection(halfplane(cU, (math.cos(math.radians(ang)), math.sin(math.radians(ang))), side=1))
-    smile = cut_end(smile, cU, ang, o["smile_term"], rad, rb * 0.8) if o["smile_term"] != "radial" else rad
+    smile = cut_end(smile, cU, ang, o["smile_term"], rad, rb * 0.8, o["smile_k"]) if o["smile_term"] != "radial" else rad
     smile = smile.union(box(-1e4, cU[1], 0, cL[1] + rL).intersection(sdisc(cL, rL, sn)))
-    face = blk.difference(smile)
+    face = soften(blk.difference(smile), o)
     c = (W / 2, W / 2); rr = p["ring_r"]
     ring = sdisc(c, rr, o["ring_n"])
     if o["ring_w"]: ring = ring.difference(sdisc(c, rr - o["ring_w"], o["ring_n"]))
@@ -105,6 +139,8 @@ def parts(tilt=None, p=None, **opt):
     ow = o["o"] or p["o"]; dx, dy = p["ext"]; mit = dict(quad_segs=RES, join_style="mitre", mitre_limit=4)
     outer = unary_union([f.buffer(ow / 2, **mit) for f in (hf, gf)]); inner = unary_union([f.buffer(-ow / 2, **mit) for f in (hf, gf)])
     depth = unary_union([sweep(f.buffer(ow / 2, **mit), dx, dy) for f in (hf, gf)])
+    # fill any gap the sweep leaves inside a slit (a heavier smile would otherwise show the ground)
+    depth = unary_union([Polygon(q.exterior) for q in (getattr(depth, "geoms", None) or [depth])])
     ctrl = unary_union([hc, gc])
     R = lambda g: affinity.rotate(g, -tilt, origin=(0, 0)) if tilt else g
     return dict(depth=R(depth), line=R(outer.difference(inner)), face=R(inner.difference(ctrl)), ctrl=R(ctrl.intersection(inner)))

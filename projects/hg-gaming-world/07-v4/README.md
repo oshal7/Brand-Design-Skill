@@ -16,6 +16,7 @@ Order of work: finalise the mark's geometry → choose the typeface → decide h
 | `boards/09-colour-on-chosen-faces.png` | Six palettes on the three chosen faces, with a product card |
 | `boards/10-colour-gaming-centric.png` | Six dark-first gaming palettes with an energy gradient in the mark's depth |
 | `boards/11-mark-tuned-to-type.png` | The mark tuned to Host Grotesk / Hubot Sans: 30 single-property iterations, 8 families |
+| `boards/12-stroke-endings.png` | Buttons kept; 40 iterations on how the h and g strokes end, 6 families |
 | `boards/08-hg-world-short-name.png` | “HG World” beside the level mark: faces, caps, weight contrast, two voices, stacked, size, small sizes, on dark |
 
 ## 1. Mark (status: ready for review)
@@ -46,6 +47,10 @@ square / squircle / diamond buttons, flat horizontal or vertical terminals, supe
 D-pad variants, smile and outline weights tied to the type's stems. Families are in `src/font_mark.py`,
 SVGs in `mark-v5/`. Leading candidates: **1 · Shared core** (works with both faces) and **7 · Hybrid**
 (Host's round blocks, Hubot's square buttons in a rounded-square ring).
+
+Stroke endings (`src/endings.py`, `mark-v5/endings/`), buttons unchanged: hook and smile ends as radial (v4), flat
+horizontal / vertical, round cap, soft square, flick (straight tail), shear; stroke-corner radius; hook and smile weight.
+Families: Round & soft · Flat & honest · Flick · Engineer + friend · Sharp.
 
 ## 2. Typeface (status: shortlist of three, founder's pick)
 
