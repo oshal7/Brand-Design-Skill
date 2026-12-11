@@ -23,13 +23,16 @@ SYS = os.path.join(ROOT, "system")
 os.makedirs(SYS, exist_ok=True)
 
 # ---- brand colours (first two are the existing logo colours, sampled from the original) ----------------
-VIOLET = "#3E00DF"    # Happy Violet: logo line + wordmark (existing)
-LAV = "#F1ECFF"       # Lavender: logo fill (existing)
-DEEP = "#22007F"      # Deep Violet
-LIME = "#C6F432"      # Volt Lime: new accent
-LILAC = "#B7A3FF"
-MINT = "#BDF4E6"
-NIGHT = "#0E0A24"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from palette import GRADIENTS as _GR, INK as _INK, VIOLET as _V, VOLT as _VO  # noqa: E402
+
+VIOLET = _V[700]      # Happy Violet: logo line + wordmark (existing)
+LAV = _V[100]         # Lavender: logo fill (existing)
+DEEP = _V[900]        # Deep Violet
+LIME = _VO[300]       # Volt (v2)
+LILAC = _V[300]
+MINT = _V[200]        # (v2: mint retired; light violet tint)
+NIGHT = _INK[950]
 WHITE = "#FFFFFF"
 
 # ---- symbol layers from the trace ----------------------------------------------------------------------
@@ -128,32 +131,23 @@ def buttons(c, hole, s=40):
     return f'<svg viewBox="-22 -22 44 44" width="{s}" height="{s}"><circle r="20" fill="{c}"/>{keys}</svg>'
 
 
-G = {
-    "Hyperspace": f"radial-gradient(120% 120% at 18% 8%, #7A4BFF 0%, {VIOLET} 48%, {DEEP} 100%)",
-    "Volt Glow": f"radial-gradient(110% 90% at 50% 0%, #EEFF8A 0%, {LIME} 55%, #9ED51A 100%)",
-    "Level Up": f"linear-gradient(135deg, {VIOLET} 0%, #8A2BFF 55%, #E05BFF 100%)",
-    "Night Arcade": f"radial-gradient(90% 70% at 50% 0%, #2A1670 0%, {NIGHT} 70%)",
-}
-GDESC = {
-    "Hyperspace": "Hero backgrounds, app icon tile, splash. Built around the logo violet.",
-    "Volt Glow": "Campaign posters, store screenshots, promos.",
-    "Level Up": "Accent only: progress, rewards, XP, badges.",
-    "Night Arcade": "Dark UI canvas behind game artwork.",
-}
+G = {g["name"]: g["css"] for g in _GR}
+G["Level Up"] = G["Violet Glide"]
+GDESC = {g["name"]: g["use"] for g in _GR}
 PALETTE = [
     ("Happy Violet", VIOLET, "Existing logo colour. Primary.", WHITE, "Existing"),
     ("Lavender", LAV, "Existing logo fill. Light surfaces.", VIOLET, "Existing"),
-    ("Volt Lime", LIME, "New energy accent. Surfaces + CTAs.", DEEP, "New"),
+    ("Volt", LIME, "The one accent. Surfaces + CTAs.", DEEP, "New"),
     ("Deep Violet", DEEP, "Extrusion shadows, depth, ink.", WHITE, "New"),
-    ("Lilac", LILAC, "Tags, illustration tints.", DEEP, "New"),
-    ("Mint", MINT, "Calm secondary surface.", DEEP, "New"),
-    ("Night", NIGHT, "Dark mode base.", WHITE, "New"),
+    ("Violet 300", LILAC, "Tags, illustration tints.", DEEP, "Scale"),
+    ("Violet 200", MINT, "Soft surfaces, chips.", DEEP, "Scale"),
+    ("Night", NIGHT, "Dark mode base. Ink 950.", WHITE, "New"),
 ]
 
 sw = "".join(f'<div class="sw" style="background:{h};color:{t}"><em>{tag}</em><b>{n}</b><span>{h}</span><i>{d}</i></div>'
              for n, h, d, t, tag in PALETTE)
 gr = "".join(f'<div class="gr"><div class="gchip" style="background:{g}"></div><b>{n}</b><i>{GDESC[n]}</i></div>'
-             for n, g in G.items())
+             for n, g in G.items() if n in GDESC)
 
 
 def big_symbol(v, w, style=""):
@@ -175,7 +169,7 @@ tiles = "".join([
 posters = [
     (G["Volt Glow"], VIOLET, "PRESS START<br>ON A GOOD<br>MOOD.", VARIANTS["primary"], "lavender"),
     (G["Hyperspace"], WHITE, "NO INSTALL.<br><span style='color:" + LIME + "'>JUST PLAY.</span>", dict(line=WHITE, fill=VIOLET), "violet"),
-    (G["Night Arcade"], LIME, "ONE MORE<br>LEVEL.<br>PROMISE.", dict(line=LIME, fill="#1B1240"), "night"),
+    (G["Night Arcade"], LIME, "ONE MORE<br>LEVEL.<br>PROMISE.", dict(line=LIME, fill=_V[950]), "night"),
 ]
 pst = ""
 for bg, fg, txt, v, key in posters:
@@ -188,12 +182,12 @@ for bg, fg, txt, v, key in posters:
 # UI: extrusion device on buttons + game tiles
 ext = f"box-shadow:6px 6px 0 {DEEP}"
 games = ["Puzzle Pop", "Turbo Kart", "Block Builder", "Party Duel", "Word Wiz", "Sky Glide"]
-gcols = [G["Level Up"], G["Volt Glow"], "linear-gradient(160deg,#BDF4E6,#7FD9C4)", G["Hyperspace"],
-         "linear-gradient(160deg,#B7A3FF,#7A4BFF)", "linear-gradient(160deg,#FFD36E,#FF8A3D)"]
+gcols = [G["Violet Glide"], G["Volt Glow"], G["Lavender Mist"], G["Hyperspace"],
+         f"linear-gradient(160deg,{_V[300]},{_V[500]})", f"linear-gradient(160deg,{_VO[200]},{_VO[400]})"]
 gt = "".join(f'<div class="game"><div class="gart" style="background:{c}">{icon}</div><b>{n}</b></div>'
-             for n, c, icon in zip(games, gcols, [dpad("#fff",64), buttons("#fff","#8A2BFF",64), dpad(DEEP,64), buttons(LIME,DEEP,64), dpad("#fff",64), buttons("#fff","#FF8A3D",64)]))
+             for n, c, icon in zip(games, gcols, [dpad("#fff",64), buttons(VIOLET,_VO[300],64), dpad(VIOLET,64), buttons(LIME,DEEP,64), dpad("#fff",64), buttons(VIOLET,_VO[200],64)]))
 
-html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Happy Gaming World — brand system v1</title>
+html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Happy Gaming World — brand system v2</title>
 <style>
 @font-face{{font-family:HG;src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:300 800}}
 *{{box-sizing:border-box;margin:0}}
@@ -211,7 +205,7 @@ h2{{font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase
 .sw em{{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}}
 .sw b{{font-size:18px;font-weight:700}} .sw span{{font-size:14px;opacity:.85}}
 .sw i{{font-style:normal;font-size:13px;margin-top:auto;opacity:.85;line-height:1.3}}
-.grs{{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}}
+.grs{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}
 .gchip{{height:170px;border-radius:28px;margin-bottom:12px}}
 .gr b{{font-size:18px;font-weight:700;display:block}} .gr i{{font-style:normal;font-size:14px;color:#4a4566}}
 .devs{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}
@@ -239,7 +233,7 @@ h2{{font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase
 .rule{{background:#fff;border-radius:24px;padding:22px;font-size:15px;line-height:1.45;color:#4a4566}}
 .rule b{{display:block;color:{NIGHT};font-size:17px;margin-bottom:6px}}
 </style></head><body>
-<h1>Happy Gaming World<br><span style="color:{VIOLET}">Brand system · v1</span></h1>
+<h1>Happy Gaming World<br><span style="color:{VIOLET}">Brand system · v2</span></h1>
 <p class="lead">The logo stays exactly as it is. Everything here grows out of it: its violet and lavender become the
 core palette, its 3D extrusion becomes the signature graphic device, and its two pads become supergraphics and icons.
 On top of that we add Volt Lime for energy and a strict set of gradients. Everything is set in Host Grotesk.</p>
@@ -257,8 +251,8 @@ On top of that we add Volt Lime for energy and a strict set of gradients. Everyt
 
 <h2>Logo on brand surfaces: same mark, four contexts</h2><div class="lts">{tiles}</div>
 
-<h2>Colour: two inherited, five added</h2><div class="row">{sw}</div>
-<h2>Gradients: four named ones, never improvised</h2><div class="grs">{gr}</div>
+<h2>Colour: two inherited from the logo, one accent, tinted neutrals</h2><div class="row">{sw}</div>
+<h2>Gradients: six named ones, never improvised (see gradient guideline)</h2><div class="grs">{gr}</div>
 
 <h2>Graphic devices, all taken from the logo</h2>
 <div class="devs">
@@ -304,10 +298,10 @@ On top of that we add Volt Lime for energy and a strict set of gradients. Everyt
 <h2>Rules that keep it senior, not childish</h2>
 <div class="rules">
  <div class="rule"><b>The logo is fixed</b>Never redraw, recolour outside the approved variants, add gradients to it, or re-extrude it.</div>
- <div class="rule"><b>Two colours lead</b>Every layout is violet + lime, or violet + lavender/white. Lilac, mint and Level Up only support.</div>
+ <div class="rule"><b>Two colours lead</b>Every layout is violet + lime, or violet + lavender/white. Tints and Charge only support.</div>
  <div class="rule"><b>One loud thing</b>Either a giant headline or a giant pad crop. Never both fighting. Generous margins, strict grid.</div>
  <div class="rule"><b>Hard shadows only</b>The Extrusion is a solid offset in Deep Violet. No soft drop shadows, glows or bevels.</div>
- <div class="rule"><b>Contrast first</b>White on violet 9.2:1 · violet on lime 7.2:1 · lime text only on Night or Deep Violet.</div>
+ <div class="rule"><b>Contrast first</b>White on violet 9.2:1 · violet on Volt 7.6:1 · lime text only on Night or Deep Violet.</div>
 </div>
 </body></html>"""
 open(os.path.join(SYS, "brand-system.html"), "w").write(html)

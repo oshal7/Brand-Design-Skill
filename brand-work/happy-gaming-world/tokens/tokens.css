@@ -1,0 +1,70 @@
+:root {
+  --hgw-violet-50: #F7F5FE;
+  --hgw-violet-100: #F1ECFF;
+  --hgw-violet-200: #DFD8FE;
+  --hgw-violet-300: #C5B9FE;
+  --hgw-violet-400: #9B8AFF;
+  --hgw-violet-500: #7255FF;
+  --hgw-violet-600: #532EF5;
+  --hgw-violet-700: #3E00DF;
+  --hgw-violet-800: #300AA9;
+  --hgw-violet-900: #210878;
+  --hgw-violet-950: #140748;
+  --hgw-volt-50: #FAFEDB;
+  --hgw-volt-100: #F2FCAD;
+  --hgw-volt-200: #E8FA73;
+  --hgw-volt-300: #DBF72E;
+  --hgw-volt-400: #CAED02;
+  --hgw-volt-500: #B5DE05;
+  --hgw-volt-600: #94BC12;
+  --hgw-volt-700: #709517;
+  --hgw-volt-800: #4F6F15;
+  --hgw-volt-900: #354E13;
+  --hgw-volt-950: #1F320C;
+  --hgw-ink-50: #F9FAFE;
+  --hgw-ink-100: #F1F1F8;
+  --hgw-ink-200: #E3E3EE;
+  --hgw-ink-300: #CFD0DD;
+  --hgw-ink-400: #A3A3B2;
+  --hgw-ink-500: #78788A;
+  --hgw-ink-600: #59596B;
+  --hgw-ink-700: #404055;
+  --hgw-ink-800: #29283F;
+  --hgw-ink-900: #16142D;
+  --hgw-ink-950: #0C091F;
+  --hgw-success: #03A14A;
+  --hgw-success-bg: #D8F9DD;
+  --hgw-warning: #D98B09;
+  --hgw-warning-bg: #FFF0D7;
+  --hgw-error: #D73337;
+  --hgw-error-bg: #FEE9E6;
+  --hgw-info: #532EF5;
+  --hgw-info-bg: #F7F5FE;
+
+  /* brand aliases */
+  --hgw-happy-violet: var(--hgw-violet-700);
+  --hgw-lavender: var(--hgw-violet-100);
+  --hgw-volt: var(--hgw-volt-300);
+  --hgw-deep-violet: var(--hgw-violet-900);
+  --hgw-night: var(--hgw-ink-950);
+  --hgw-paper: var(--hgw-ink-50);
+
+  /* gradients (interpolated in OKLCH where supported) */
+  --hgw-gradient-hyperspace: radial-gradient(120% 120% at 15% 10%, #7255FF 0%, #3E00DF 50%, #210878 100%);
+  --hgw-gradient-violet-glide: linear-gradient(160deg, #532EF5 0%, #300AA9 100%);
+  --hgw-gradient-volt-glow: radial-gradient(110% 90% at 50% 0%, #F2FCAD 0%, #DBF72E 55%, #B5DE05 100%);
+  --hgw-gradient-lavender-mist: linear-gradient(180deg, #F7F5FE 0%, #F1ECFF 60%, #DFD8FE 100%);
+  --hgw-gradient-night-arcade: radial-gradient(90% 70% at 50% 0%, #210878 0%, #0C091F 70%);
+  --hgw-gradient-charge: linear-gradient(90deg, #B5DE05 0%, #E8FA73 100%);
+}
+
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  :root {
+    --hgw-gradient-hyperspace: radial-gradient(120% 120% at 15% 10%, #7255FF 0%, #3E00DF 50%, #210878 100%);
+    --hgw-gradient-violet-glide: linear-gradient(in oklch 160deg, #532EF5 0%, #300AA9 100%);
+    --hgw-gradient-volt-glow: radial-gradient(110% 90% at 50% 0%, #F2FCAD 0%, #DBF72E 55%, #B5DE05 100%);
+    --hgw-gradient-lavender-mist: linear-gradient(in oklch 180deg, #F7F5FE 0%, #F1ECFF 60%, #DFD8FE 100%);
+    --hgw-gradient-night-arcade: radial-gradient(90% 70% at 50% 0%, #210878 0%, #0C091F 70%);
+    --hgw-gradient-charge: linear-gradient(in oklch 90deg, #B5DE05 0%, #E8FA73 100%);
+  }
+}

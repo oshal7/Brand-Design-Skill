@@ -6,18 +6,29 @@ The existing logo is kept as is. The system is built on top of it.
   - `logo/source/hgw-logo-original.png`: the supplied logo (303 px).
   - `logo/source/hgw-symbol-traced.svg`: a smoothed vector trace of that PNG. **Interim:** replace it with the master vector (SVG/AI/Figma) and re-run `src/system.py`; every variant regenerates.
   - Wordmark: reset in Host Grotesk 700, sentence case, tracking −3.9%, matched to the original by overlay.
+- `guidelines/colour.html`, `guidelines/gradients.html` (+ PNG): colour and gradient guidelines.
+- `tokens/`: design tokens (CSS variables + JSON).
 - `system/brand-system.html` / `.png`: colours, gradients, graphic devices, campaign posters, product UI, type scale and rules.
 - `src/system.py`: regenerates everything (needs fontTools and static Host Grotesk instances `HG-700.ttf`).
 - `explorations/round1-new-mark/`: earlier new-logo concepts, set aside (the existing logo is retained).
 
-## Core
-| Role | Name | HEX |
-|---|---|---|
-| Existing: logo line, primary | Happy Violet | #3E00DF |
-| Existing: logo fill | Lavender | #F1ECFF |
-| New accent | Volt Lime | #C6F432 |
-| Depth / Extrusion shadow | Deep Violet | #22007F |
-| Support | Lilac / Mint / Night | #B7A3FF / #BDF4E6 / #0E0A24 |
+## Colour v2 (see `guidelines/colour.html`)
+The palette is drawn between the logo's two colours: **Violet 100 = #F1ECFF** (logo fill) and **Violet 700 = #3E00DF** (logo line).
+Every other step is interpolated in OKLCH, so nothing drifts pinker or bluer than the mark.
 
-Gradients: Hyperspace, Volt Glow, Level Up (accent only) and Night Arcade.
-Devices: the Extrusion (hard offset shadow), supersized pad crops, and the d-pad and button icons.
+| Core | Token | HEX |
+|---|---|---|
+| Happy Violet | violet-700 | #3E00DF |
+| Lavender | violet-100 | #F1ECFF |
+| Volt (accent, retuned from #C6F432) | volt-300 | #DBF72E |
+| Deep Violet | violet-900 | #210878 |
+| Night | ink-950 | #0C091F |
+| Paper | ink-50 | #F9FAFE |
+
+Full scales (violet, volt, ink, 50–950), functional colours and gradients are in `tokens/tokens.css` and `tokens/tokens.json`.
+
+## Gradients v1 (see `guidelines/gradients.html`)
+There are six named gradients: Hyperspace, Violet Glide, Volt Glow, Lavender Mist, Night Arcade and Charge. Each is built from
+neighbouring steps of one scale, lit from the top-left, and checked for text contrast at its worst stop. Violet and Volt never blend into each other.
+
+Regenerate: `cd src && python3 palette.py && python3 system.py <fonts-dir> && python3 guidelines.py`
