@@ -31,4 +31,19 @@ Full scales (violet, volt, ink, 50–950), functional colours and gradients are 
 There are six named gradients: Hyperspace, Violet Glide, Volt Glow, Lavender Mist, Night Arcade and Charge. Each is built from
 neighbouring steps of one scale, lit from the top-left, and checked for text contrast at its worst stop. Violet and Volt never blend into each other.
 
-Regenerate: `cd src && python3 palette.py && python3 system.py <fonts-dir> && python3 guidelines.py`
+## Brand book v1 (see `book/`)
+
+Built on the existing logo. Its traits (keyline, 45° extrusion, lean, squircles, hooks, controls) are measured and reused across the whole system.
+
+- `book/00-cover.html`: cover and contents.
+- `book/01-identity.html`: logo DNA, how each trait carries over, lockups, clear space, minimum sizes, colour versions, misuse.
+- `book/02-typography.html`: Host Grotesk, the three voices (sticker, flat display, text), how sticker type is built, the type scale tokens, headline rules, numbers, and a proposed campaign signature.
+- `book/03-graphic-language.html`: buttons, badges, game tiles, 12 icons, pad frames and radius, pattern, motion.
+- `book/04-applications.html`: app-store screens, billboard, website hero, social, app icon and merch.
+- `book/*.png`: 2× renders of each page.
+- `src/kit.py`: shared toolkit (sticker type, sticker art, icons, page shell). Fonts are read from `$HGW_FONTS`.
+- `src/book.py`: builds the book pages.
+
+Placeholder art stands in for real game screenshots. The campaign signature is a proposal and does not replace the logo.
+
+Regenerate: `cd src && python3 palette.py && python3 system.py <fonts-dir> && python3 guidelines.py && HGW_FONTS=<fonts-dir> python3 book.py`
