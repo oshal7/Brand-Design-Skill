@@ -158,6 +158,8 @@ css2=css+'''.terrs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;mar
 .terr{background:#F2F2F2;padding:24px;display:flex;flex-direction:column;gap:12px;height:600px}
 .tn{width:36px;height:36px;border-radius:18px;background:#683AFC;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .terr b{font-size:24px}.tm{flex:1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;overflow:hidden}.terr span{font-size:17px;line-height:1.45;opacity:.75}'''
+order=[0,1,2,3,4,5,6,9,10,11,12,13,14,15,7,8,16]
+slides=[slides[i] for i in order]
 out=[]
 for i,sl in enumerate(slides):
     out.append(sl.replace('FOOT',f'Happy Gaming World · Primary Logo System · {i+1:02d}'))
