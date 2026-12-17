@@ -3,7 +3,7 @@ from kitlib import *
 O='/home/user/Brand-Design-Skill/hgw-logo/kit/icons'; os.makedirs(O,exist_ok=True)
 def tile(bg,small,name,r=224):
     # 1024 tile, symbol width ~ 72%
-    inner=symbol('sticker' if bg in (C['violet'],C['char']) else 'full',small,FACE)
+    inner=symbol('sticker' if bg==C['char'] else 'full',small,FACE)
     sw=SYM_BB[2]-SYM_BB[0]; sh=SYM_BB[3]-SYM_BB[1]; k=1024*0.66/sw
     x=(1024-sw*k)/2; y=(1024-sh*k)/2-1024*0.015
     g=f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.4f}) translate({-SYM_BB[0]} {-SYM_BB[1]})">{inner}</g>'

@@ -27,3 +27,16 @@ def line(n,col,x,y):
     bb=W['bb%d'%n]; top=23.6 if n==1 else 158.0
     return f'<path fill="{col}" transform="translate({x-bb[0]:.2f} {y-top:.2f})" d="{W["l%d"%n]}"/>', bb[2]-bb[0]
 CAP=82.0; DESC=26.0; LEAD=134.5; SPACE=30.0
+import re as _re
+def _subs(d): return _re.findall(r'M[^M]*',d)
+def _bb(s):
+    n=list(map(float,_re.findall(r'-?\d+\.?\d*',s))); return min(n[0::2]),min(n[1::2]),max(n[0::2]),max(n[1::2])
+_l1=sorted(_subs(W['l1']),key=lambda s:_bb(s)[0]); _l2=sorted(_subs(W['l2']),key=lambda s:_bb(s)[0])
+_H=_l1[0]; _G=_l2[0]; _W=[s for s in _l2 if 430<_bb(s)[0]<440][0]
+HGW_W=272.0; HGW_CAP=80.0
+def hgw(col,x,y,cap=80.0):
+    """HGW monogram from the wordmark's own H, G, W. x,y = left / cap-top; cap = cap height."""
+    k=cap/80.0
+    parts=[(_H,16,24,0),(_G,14,158,76),(_W,435,159,161)]
+    d=''.join(f'<path transform="translate({x+ox*k:.2f} {y:.2f}) scale({k:.4f}) translate({-bx} {-by})" d="{s}"/>' for s,bx,by,ox in parts)
+    return f'<g fill="{col}">{d}</g>', HGW_W*k
