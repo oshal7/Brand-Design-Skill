@@ -2,7 +2,7 @@ import sys,os,shutil; sys.path.insert(0,'/home/user/Brand-Design-Skill/hgw-logo/
 from kitlib import *
 OUT='/home/user/Brand-Design-Skill/hgw-logo/kit/svg'; shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 VAR={ # name: (symbol kind, symbol colour arg, text colour)
- 'fullcolour':   ('full',None,INK),      # Misty White, White, Lime
+ 'fullcolour':   ('full',None,C['violet']),  # Misty White, White, Lime: violet name
  'on-violet':    ('full',None,FACE),     # Electric Violet: full colour, no keyline, white type
  'on-charcoal':  ('sticker',FACE,FACE),  # Charcoal / dark: white keyline, white type
  'mono-charcoal':('mono',INK,INK),

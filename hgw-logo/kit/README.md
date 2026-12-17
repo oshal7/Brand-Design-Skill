@@ -6,7 +6,7 @@ with no keyline. Only on Charcoal and dark imagery does a Misty White sticker ke
 ## Which file?
 | Ground | Use | Files |
 |---|---|---|
-| Misty White, White, Lime, light photos | Full colour | `svg/hgw-*-fullcolour.svg` |
+| Misty White, White, Lime, light photos | Full colour + Electric Violet name | `svg/hgw-*-fullcolour.svg` |
 | Electric Violet | Full colour (no keyline) + Misty White wordmark | `svg/hgw-*-on-violet.svg` |
 | Charcoal, black, dark photos | Sticker (keyline) + Misty White wordmark | `svg/hgw-*-on-charcoal.svg` |
 | Single-ink print, embroidery, engraving | One colour | `svg/hgw-*-mono-{charcoal,white,violet}.svg` |
@@ -22,7 +22,7 @@ Lockups: `horizontal` (primary: Happy / Gaming World), `oneline`, `hgw` (symbol 
 
 ## Rules in one breath
 Face and line never change colour · keyline only on Charcoal/dark imagery, never on Violet · clear space = 1X (cap height of the “H”) ·
-minimum horizontal 140 px / 30 mm · symbol below 32 px uses the small cut · never retype the wordmark · HGW is built from the wordmark’s own H, G and W.
+minimum horizontal 140 px / 30 mm · symbol below 32 px uses the small cut · name is Electric Violet on light grounds, Misty White on Violet and Charcoal · never retype the wordmark · HGW is built from the wordmark’s own H, G and W.
 
 ## Colours
 | | HEX | RGB | CMYK | Pantone (nearest, verify) |

@@ -31,12 +31,12 @@ slides.append(f'''<section class="slide" style="background:{MW}"><h1>The primary
 <div><i style="background:{MW};border:2px solid #212121"></i><b>Face — Misty White</b>The white inside the controllers is the character of the mark. It never changes colour.</div>
 <div><i style="background:#212121"></i><b>Line &amp; depth — Charcoal</b>Outline, controls and the 3D extrusion stay Charcoal on every ground.</div>
 <div><i style="background:{V};outline:4px solid {MW};outline-offset:-10px"></i><b>Sticker keyline — Misty White</b>Added only on Charcoal and dark imagery, so the Charcoal edge never sinks into the background. On Electric Violet, Lime and light grounds there is no keyline.</div>
-<div><i style="background:none;border:2px dashed #999"></i><b>Wordmark</b>“Happy Gaming World”, set in Host Grotesk and custom-spaced. Always use the artwork, never retype it.</div>
+<div><i style="background:none;border:2px dashed #999"></i><b>Wordmark</b>Electric Violet on light grounds and Lime; Misty White on Electric Violet and Charcoal. Purple is always present, either in the name or in the ground.</div>
 </div></div><div class="foot">Happy Gaming World · Primary Logo System · 02</div></section>''')
 # 3 every ground
 t=lambda bg,w,h,hh: tile(bg,img(lock(var_for(bg)),h=hh),w,h,GN[bg])
 slides.append(f'''<section class="slide" style="background:{WH}"><h1>One logo, every brand ground</h1>
-<p class="lead">The logo never changes colour. The wordmark turns Misty White on Electric Violet and Charcoal, and a white keyline appears only on Charcoal.</p>
+<p class="lead">The symbol never changes colour. The name is Electric Violet on light grounds and Misty White on Electric Violet and Charcoal, so purple is always in the logo or behind it. A white keyline appears only on Charcoal.</p>
 <div style="display:grid;grid-template-columns:900px 420px 420px;grid-template-rows:330px 330px;gap:24px;margin-top:36px">
 <div style="grid-row:span 2">{t(V,900,684,230)}</div>{t(L,420,330,110)}{t(CH,420,330,110)}{t(MW,420,330,110)}{t(WH,420,330,110).replace('class="tile"','class="tile" style="outline:1px solid #ddd;outline-offset:-1px" ').replace('" style="background','; background',1) if False else tile(WH,img(lock('fullcolour'),h=110),420,330,'White').replace('class="tile"','class="tile wb"')}</div>
 <div class="foot">Happy Gaming World · Primary Logo System · 03</div></section>''')
@@ -122,7 +122,7 @@ slides.append(f'''<section class="slide" style="background:{WH}"><h1>One-colour 
 <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:20px">{''.join(tile(bg,img(lock(v,'horizontal'),h=70),336,180).replace('class="tile"','class="tile wb"' if bg==WH else 'class="tile"') for bg,v,n in oc)}</div>
 <div class="foot">Happy Gaming World · Primary Logo System · 10</div></section>''')
 # 12 palette
-pal=[(V,'Electric Violet','#683AFC','104 58 252','72 75 0 0','2725 C (nearest; use 2726 C for richer print)','60%','Main ground. Full-colour logo, white wordmark.'),
+pal=[(V,'Electric Violet','#683AFC','104 58 252','72 75 0 0','2725 C (nearest; use 2726 C for richer print)','60%','Main ground (white name), and the colour of the name on light grounds.'),
      (L,'Lime','#CAFF61','202 255 97','22 0 75 0','2292 C / 374 C (nearest)','20%','Accent ground, highlights, calls to action.'),
      (CH,'Charcoal','#262527','38 37 39','0 0 0 90 (rich black: 70 60 55 85)','Neutral Black C','10%','Logo line &amp; depth (#212121), dark ground.'),
      (MW,'Misty White','#F2F2F2','242 242 242','0 0 0 5','Paper white / Cool Gray 1 C at 40%','10%','Logo face, keyline, light ground.')]
@@ -134,7 +134,7 @@ slides.append(f'''<section class="slide" style="background:{MW}"><h1>Typography<
 <div><div style="font-size:150px;font-weight:800;line-height:1;letter-spacing:-4px">Aa</div><div style="font-size:44px;font-weight:700;margin-top:20px">Host Grotesk</div>
 <p class="lead" style="max-width:none">The wordmark is set in Host Grotesk Bold with custom spacing. Use Host Grotesk for headlines and UI so the name and the brand voice match. It’s free under the SIL Open Font License, so it’s safe for commercial use.</p>
 <div style="font-size:22px;line-height:1.9;margin-top:20px"><b style="font-weight:800">ExtraBold 800</b> — headlines<br><b style="font-weight:700">Bold 700</b> — subheads, buttons<br><span style="font-weight:600">SemiBold 600</span> — labels<br><span style="font-weight:400">Regular 400</span> — body copy</div></div>
-<div style="display:flex;flex-direction:column;gap:30px;justify-content:center">{img('hgw-wordmark-mono-charcoal.svg',h=200)}<div style="font-size:44px;font-weight:700;line-height:1.25;letter-spacing:-.5px;margin-top:30px">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !?&amp;@#</div><p class="cap">The wordmark is artwork, not live text. Never retype “Happy Gaming World” as a logo. In running text, write “Happy Gaming World” in full on first mention. After that, “HGW” is fine.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:30px;justify-content:center">{img('hgw-wordmark-mono-violet.svg',h=200)}<div style="font-size:44px;font-weight:700;line-height:1.25;letter-spacing:-.5px;margin-top:30px">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !?&amp;@#</div><p class="cap">The wordmark is artwork, not live text. Never retype “Happy Gaming World” as a logo. In running text, write “Happy Gaming World” in full on first mention. After that, “HGW” is fine.</p></div></div>
 <div class="foot">Happy Gaming World · Primary Logo System · 13</div></section>''')
 # 14 in use
 I='../icons/'
