@@ -1,0 +1,29 @@
+import json
+D='/home/user/Brand-Design-Skill/hgw-logo/work/'
+P=json.load(open(D+'paths.json')); W=json.load(open(D+'word.json'))
+C=dict(violet='#683AFC',lime='#CAFF61',char='#262527',ink='#212121',white='#F2F2F2',pure='#FFFFFF')
+INK,FACE=C['ink'],C['white']
+# symbol in its own coords: silhouette bbox 21.1,17.1 – 298.9,254.3 ; halo adds 7
+def symbol(kind='full',small=False,col=None):
+    """kind: full | sticker | mono"""
+    fk='face_s' if small else 'face'; hk='halo_s' if small else 'halo'
+    if kind=='mono':
+        return f'<path fill="{col}" fill-rule="evenodd" d="{P["sil"]}{P[fk]}"/>'
+    s=''
+    if kind=='sticker': s+=f'<path fill="{col or FACE}" d="{P[hk]}"/>'
+    s+=f'<path fill="{INK}" d="{P["sil"]}"/><path fill="{FACE}" d="{P[fk]}"/>'
+    return s
+SYM_BB=(21.1,17.1,298.9,254.3); HALO=7
+def svgdoc(inner,vb,title='Happy Gaming World',bg=None):
+    x,y,w,h=vb
+    b=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.1f} {y:.1f} {w:.1f} {h:.1f}"><title>{title}</title>{b}{inner}</svg>'
+def place_sym(inner,x,y,h):
+    """place symbol so its silhouette bbox top-left at x,y with silhouette height h"""
+    k=h/(SYM_BB[3]-SYM_BB[1])
+    return f'<g transform="translate({x:.2f} {y:.2f}) scale({k:.5f}) translate({-SYM_BB[0]} {-SYM_BB[1]})">{inner}</g>', k*(SYM_BB[2]-SYM_BB[0])
+def line(n,col,x,y):
+    """place wordmark line n (1|2) with its bbox left at x and its cap-top at y (word coords: cap tops l1 23.6, l2 156.25)"""
+    bb=W['bb%d'%n]; top=23.6 if n==1 else 158.0
+    return f'<path fill="{col}" transform="translate({x-bb[0]:.2f} {y-top:.2f})" d="{W["l%d"%n]}"/>', bb[2]-bb[0]
+CAP=82.0; DESC=26.0; LEAD=134.5; SPACE=30.0
