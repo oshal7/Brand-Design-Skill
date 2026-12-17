@@ -1,28 +1,37 @@
-# Happy Gaming World — Primary Logo Kit (v1.0)
+# Happy Gaming World — Primary Logo System (v2.0)
 
-The logo keeps fixed colours: Misty White face, Charcoal line and depth. On Electric Violet it sits in full colour
-with no keyline. Only on Charcoal and dark imagery does a Misty White sticker keyline separate it from the ground.
+## The system in one breath
+One symbol, two colourways. The **face is always Misty White**. The ink (line, controls, 3D depth) is either
+**Electric Violet** (brand colourway) or **Charcoal** (classic colourway). A **Misty White keyline** appears only when the
+ink matches the ground. The **name follows the ink**: Misty White on Electric Violet and Charcoal.
 
-## Which file?
-| Ground | Use | Files |
+## The six primary combinations
+| Ground | Variant | Files |
 |---|---|---|
-| Misty White, White, Lime, light photos | Full colour + Electric Violet name | `svg/hgw-*-fullcolour.svg` |
-| Electric Violet | Full colour (no keyline) + Misty White wordmark | `svg/hgw-*-on-violet.svg` |
-| Charcoal, black, dark photos | Sticker (keyline) + Misty White wordmark | `svg/hgw-*-on-charcoal.svg` |
-| Single-ink print, embroidery, engraving | One colour | `svg/hgw-*-mono-{charcoal,white,violet}.svg` |
-| 32 px and below | Small-size cut | `svg/hgw-symbol-small-*.svg` |
+| Misty White | Violet symbol + violet name (default on light) | `svg/hgw-*-violet.svg` |
+| Lime | Violet symbol + violet name | `svg/hgw-*-violet.svg` |
+| Electric Violet | Violet symbol + keyline + white name | `svg/hgw-*-violet-reverse.svg` |
+| Charcoal / dark imagery | Charcoal symbol + keyline + white name | `svg/hgw-*-charcoal-reverse.svg` |
+| Misty White | Charcoal symbol + charcoal name | `svg/hgw-*-charcoal.svg` |
+| White | Charcoal symbol + charcoal name | `svg/hgw-*-charcoal.svg` |
 
-Lockups: `horizontal` (primary: Happy / Gaming World), `oneline`, `hgw` (symbol + HGW short form), `symbol`, `wordmark`, `hgw-letters`. PNG versions are in `png/` (transparent background).
+## Play (secondary)
+The Charcoal colourway placed directly on Electric Violet or Lime, with no keyline. It is symbol-led: use the symbol alone
+on Violet, and the symbol, lockup or HGW on Lime (`svg/hgw-*-charcoal.svg`). Use it for the app icon, commercials and
+motion end frames, loading screens and merch. Use one Play moment per layout, and never place it next to the Violet colourway.
+
+## Lockups
+`horizontal` (primary: Happy / Gaming World) · `oneline` · `hgw` (symbol + HGW) · `symbol` · `wordmark` · `hgw-letters`.
+One-colour: `mono-charcoal`, `mono-white`, `mono-violet`. Small-size cut (32 px and below): `hgw-symbol-small-*`.
 
 ## Folders
-- `svg/`: 34 vector masters
-- `png/`: transparent PNGs (lockups 2000 px wide, symbols 1024 px, small cut 256 px)
-- `icons/`: app icons (violet, charcoal, lime), social avatar, favicon.svg/.ico/16/32/48, apple-touch-icon, icon-192/512, maskable-512, `site.webmanifest`, `head-snippet.html`
-- `guidelines/`: 14-slide logo system deck (`hgw-logo-guidelines.pdf`, `.html`, `slides/*.png`) and the Host Grotesk fonts (SIL Open Font License)
+- `svg/` 41 vector masters · `png/` transparent PNGs
+- `icons/` app icons (Play violet = primary, Lime event, Charcoal dark, Violet brand), avatars, favicon set, manifest, head snippet
+- `guidelines/` 17-slide deck (`hgw-logo-guidelines.pdf`, `.html`, `slides/*.png`) and the Host Grotesk fonts (SIL Open Font License)
 
-## Rules in one breath
-Face and line never change colour · keyline only on Charcoal/dark imagery, never on Violet · clear space = 1X (cap height of the “H”) ·
-minimum horizontal 140 px / 30 mm · symbol below 32 px uses the small cut · name is Electric Violet on light grounds, Misty White on Violet and Charcoal · never retype the wordmark · HGW is built from the wordmark’s own H, G and W.
+## Sizes
+Clear space is 1X, where X is the cap height of the “H”. Minimum digital sizes: horizontal 140 px, one-line 200 px, HGW 90 px,
+symbol 48 px (small cut for 16–32 px).
 
 ## Colours
 | | HEX | RGB | CMYK | Pantone (nearest, verify) |
@@ -33,6 +42,5 @@ minimum horizontal 140 px / 30 mm · symbol below 32 px uses the small cut · na
 | Misty White | #F2F2F2 | 242 242 242 | 0 0 0 5 | paper white |
 
 ## Production note
-These vectors were traced from the approved 1540 px artwork, so they hold up at screen and print sizes but are heavier
-(about 1,700 anchor points per symbol) than hand-drawn masters. Before large-format print, signage or embroidery, apply this
-colour system to the original source vectors and re-export.
+These vectors were traced from the approved artwork (about 1,700 anchor points per symbol). Before large-format print,
+signage or embroidery, apply this system to the original source vectors and re-export.

@@ -40,3 +40,9 @@ def hgw(col,x,y,cap=80.0):
     parts=[(_H,16,24,0),(_G,14,158,74),(_W,435,159,156)]
     d=''.join(f'<path transform="translate({x+ox*k:.2f} {y:.2f}) scale({k:.4f}) translate({-bx} {-by})" d="{s}"/>' for s,bx,by,ox in parts)
     return f'<g fill="{col}">{d}</g>', HGW_W*k
+def sym2(cw,keyline=False,small=False):
+    """cw: 'violet' | 'charcoal'. keyline adds the Misty White die-cut outline."""
+    fk='face_s' if small else 'face'; hk='halo_s' if small else 'halo'
+    ink=C['violet'] if cw=='violet' else INK
+    s=f'<path fill="{FACE}" d="{P[hk]}"/>' if keyline else ''
+    return s+f'<path fill="{ink}" d="{P["sil"]}"/><path fill="{FACE}" d="{P[fk]}"/>'
